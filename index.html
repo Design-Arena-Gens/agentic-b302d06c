@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroFlow Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>NeuroFlow Timer</h1>
+        <div class="header-meta">
+          <span class="descriptor">ADHD-friendly abductive pomodoro remix</span>
+          <button id="toggleNarrator" class="ghost-button" aria-pressed="false">
+            <span aria-hidden="true">🌀</span>
+            <span>Ambient narrator</span>
+          </button>
+        </div>
+      </header>
+      <section class="columns">
+        <aside class="column column-intent">
+          <h2>Intent &amp; Signals</h2>
+          <form id="intentForm" autocomplete="off">
+            <div class="group">
+              <label class="group-label">How are you arriving?</label>
+              <div class="pill-select" role="radiogroup" aria-label="Energy level">
+                <button type="button" data-field="energy" data-value="low">Low battery</button>
+                <button type="button" data-field="energy" data-value="steady" class="active">Steady</button>
+                <button type="button" data-field="energy" data-value="charged">Charged</button>
+              </div>
+            </div>
+            <div class="group">
+              <label class="group-label">Urgency atmosphere</label>
+              <div class="pill-select" role="radiogroup" aria-label="Urgency">
+                <button type="button" data-field="urgency" data-value="calm" class="active">Calm runway</button>
+                <button type="button" data-field="urgency" data-value="engaged">Engaged</button>
+                <button type="button" data-field="urgency" data-value="sprint">Sprint</button>
+              </div>
+            </div>
+            <div class="group">
+              <label for="clarity">Clarity of task</label>
+              <select id="clarity" name="clarity">
+                <option value="crisp" selected>Crystal clear</option>
+                <option value="foggy">A bit foggy</option>
+                <option value="hazy">Pure chaos</option>
+              </select>
+            </div>
+            <div class="group">
+              <label for="objective">Intent headline</label>
+              <input id="objective" name="objective" type="text" placeholder="Capture the win you want" />
+            </div>
+            <div class="group">
+              <label class="group-label">Supportive nudges</label>
+              <div class="checkbox-grid">
+                <label>
+                  <input type="checkbox" name="bodyDouble" /> Body double mode
+                </label>
+                <label>
+                  <input type="checkbox" name="novelty" /> Novelty kick
+                </label>
+                <label>
+                  <input type="checkbox" name="soundscape" /> Soundscape cues
+                </label>
+              </div>
+            </div>
+            <div class="group">
+              <button type="button" id="draftRhythm" class="primary-button">Draft cycle hypothesis</button>
+            </div>
+          </form>
+          <div class="insight-card" id="insightCard">
+            <h3>Reasoned hypothesis</h3>
+            <p id="hypothesisText">Tune your inputs and draft a cycle to see the abductive plan.</p>
+            <ul id="hypothesisFacts"></ul>
+          </div>
+        </aside>
+        <section class="column column-timer">
+          <h2>Temporal Flow</h2>
+          <div class="timer-shell">
+            <div class="timer-face">
+              <div class="stage-label" id="stageLabel">Focus Burst</div>
+              <div class="time-display" id="timeDisplay">00:00</div>
+              <div class="subtext" id="timeSubtext">Press start to enter the loop.</div>
+            </div>
+            <div class="timer-controls">
+              <button id="startTimer" class="primary-button">Start</button>
+              <button id="pauseTimer" class="secondary-button" disabled>Pause</button>
+              <button id="skipStage" class="ghost-button" disabled>Skip stage</button>
+            </div>
+            <div class="timeline" id="stageTimeline"></div>
+          </div>
+          <div class="micro-suggestions" id="microSuggestions"></div>
+        </section>
+        <aside class="column column-reflect">
+          <h2>Reflection &amp; Drift Log</h2>
+          <div class="reflection-card" id="reflectionCard">
+            <h3>Cycle check-in</h3>
+            <p id="reflectionPrompt">We will pause after each loop to capture signals.</p>
+            <div class="experience-buttons" id="experienceButtons">
+              <button data-exp="flow">Flowy</button>
+              <button data-exp="tense">Tense</button>
+              <button data-exp="distracted">Distracted</button>
+            </div>
+            <textarea id="reflectionNotes" rows="4" placeholder="Drop any fragments or realizations here..."></textarea>
+            <button id="saveReflection" class="secondary-button" disabled>Log reflection</button>
+          </div>
+          <div class="history" id="history">
+            <h3>Timeline transcripts</h3>
+            <div class="history-empty">No loops yet. Your adaptive rhythm will grow here.</div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <audio id="narratorAudio" preload="auto">
+      <source src="https://cdn.jsdelivr.net/gh/himalayasingh/music-player-1/audio/2.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
